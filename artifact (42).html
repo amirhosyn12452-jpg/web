@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>بیمه دی - فاطمه قندالی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { font-family: 'Vazirmatn', sans-serif; box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background: #021a1a;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* ===== ANIMATED BG ===== */
+.bg-animated {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.bg-animated::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #021a1a 0%, #04403a 40%, #056b60 70%, #033d38 100%);
+  animation: gradShift 8s ease-in-out infinite alternate;
+}
+@keyframes gradShift {
+  0%   { filter: hue-rotate(0deg) brightness(1); }
+  50%  { filter: hue-rotate(12deg) brightness(1.1); }
+  100% { filter: hue-rotate(-8deg) brightness(0.95); }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  animation: orbFloat linear infinite;
+}
+.orb1 { width:420px;height:420px;background:radial-gradient(circle,#0d9b8855,#04403a55);top:-120px;left:-120px;animation-duration:12s;animation-delay:0s;opacity:0; }
+.orb2 { width:320px;height:320px;background:radial-gradient(circle,#14b8a644,#0891b244);bottom:8%;right:-80px;animation-duration:15s;animation-delay:-4s;opacity:0; }
+.orb3 { width:260px;height:260px;background:radial-gradient(circle,#2dd4bf33,#06b6d433);top:38%;left:28%;animation-duration:18s;animation-delay:-8s;opacity:0; }
+.orb4 { width:190px;height:190px;background:radial-gradient(circle,#5eead433,#0d9b8833);top:18%;right:18%;animation-duration:10s;animation-delay:-2s;opacity:0; }
+
+@keyframes orbFloat {
+  0%   { opacity:0;transform:translate(0,0) scale(.8); }
+  10%  { opacity:1; }
+  50%  { transform:translate(28px,-38px) scale(1.1); }
+  90%  { opacity:1; }
+  100% { opacity:0;transform:translate(-18px,28px) scale(.9); }
+}
+
+.particles { position:absolute;inset:0;pointer-events:none; }
+.particle {
+  position:absolute;
+  border-radius:50%;
+  background:rgba(94,234,212,0.7);
+  animation:particleDrift linear infinite;
+}
+@keyframes particleDrift {
+  0%   { transform:translateY(100vh) translateX(0);opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:.4; }
+  100% { transform:translateY(-10vh) translateX(18px);opacity:0; }
+}
+
+.grid-lines {
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(45,212,191,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(45,212,191,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 22s linear infinite;
+}
+@keyframes gridMove {
+  0%   { transform:translateY(0); }
+  100% { transform:translateY(60px); }
+}
+
+/* ===== GLASS ===== */
+.glass {
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(45,212,191,0.2);
+}
+.glass-light {
+  background:rgba(209,250,229,0.15);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);border:1px solid rgba(45,212,191,0.35);
+}
+.glass-card {
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(45,212,191,0.15);
+  transition:all 0.35s ease;
+}
+.glass-card:hover {
+  background:rgba(45,212,191,0.12);
+  transform:translateY(-7px);
+  box-shadow:0 24px 48px rgba(13,155,136,0.25);
+  border-color:rgba(45,212,191,0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity:0;transform:translateY(40px); }
+  to   { opacity:1;transform:translateY(0); }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%     { transform:translateY(-14px); }
+}
+@keyframes pulseRing {
+  0%   { transform:scale(.9);opacity:.8; }
+  100% { transform:scale(1.55);opacity:0; }
+}
+@keyframes shimmer {
+  0%   { background-position:-200% center; }
+  100% { background-position:200% center; }
+}
+
+.anim-fade-up { animation:fadeUp .8s ease forwards; }
+.d1 { animation-delay:.15s;opacity:0; }
+.d2 { animation-delay:.30s;opacity:0; }
+.d3 { animation-delay:.45s;opacity:0; }
+.d4 { animation-delay:.60s;opacity:0; }
+
+.observe { opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease; }
+.observe.visible { opacity:1;transform:none; }
+
+/* ===== NAVBAR ===== */
+#navbar { transition:background .4s,box-shadow .4s,padding .3s; }
+#navbar.scrolled {
+  background:rgba(2,26,26,0.95) !important;
+  box-shadow:0 4px 30px rgba(0,0,0,.4);
+  padding-top:.5rem;padding-bottom:.5rem;
+}
+.nav-link {
+  position:relative;
+  color:rgba(255,255,255,.8);
+  transition:color .2s;
+  white-space:nowrap;
+}
+.nav-link::after {
+  content:'';position:absolute;
+  bottom:-3px;right:0;
+  width:0;height:2px;
+  background:#2dd4bf;
+  transition:width .3s;
+}
+.nav-link:hover { color:#fff; }
+.nav-link:hover::after { width:100%; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background:linear-gradient(135deg,#0d9b88,#2dd4bf);
+  color:#021a1a;
+  font-weight:700;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.btn-primary:hover { transform:scale(1.03);box-shadow:0 8px 28px rgba(45,212,191,.45); }
+
+.btn-wa {
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;
+  transition:all .3s;
+}
+.btn-wa:hover { transform:scale(1.04);box-shadow:0 8px 28px rgba(37,211,102,.45); }
+
+.pulse-wrap { position:relative;display:inline-flex;align-items:center; }
+.pulse-ring {
+  position:absolute;inset:-5px;
+  border-radius:9999px;
+  border:2px solid rgba(45,212,191,.55);
+  animation:pulseRing 1.8s ease-out infinite;
+}
+
+.shimmer-text {
+  background:linear-gradient(90deg,#fff 0%,#5eead4 30%,#fff 60%,#ccfbf1 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 4s linear infinite;
+}
+
+.sec-div {
+  width:56px;height:4px;
+  background:linear-gradient(90deg,#2dd4bf,#0d9b88);
+  border-radius:2px;
+  margin:0 auto 1.25rem;
+}
+
+/* ===== MOBILE MENU ===== */
+#mobile-menu {
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease,opacity .35s ease;
+  opacity:0;
+}
+#mobile-menu.open { max-height:420px;opacity:1; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:#021a1a; }
+::-webkit-scrollbar-thumb { background:#2dd4bf;border-radius:3px; }
+
+/* ===== MOBILE FIXES ===== */
+@media (max-width:640px) {
+  /* تایپوگرافی */
+  h1 { font-size:1.9rem !important; line-height:1.4 !important; }
+  h2 { font-size:1.5rem !important; }
+  h3 { font-size:1rem !important; }
+
+  /* hero */
+  #hero { padding-top: 5.5rem; padding-bottom: 3rem; }
+  .hero-btns { flex-direction:column; width:100%; }
+  .hero-btns a, .hero-btns .pulse-wrap { width:100%; }
+  .pulse-wrap { display:block; }
+  .stat-grid { grid-template-columns:repeat(2,1fr); gap:.6rem; margin-top:2rem; }
+
+  /* کارت‌های خدمات */
+  .glass-card { padding:1.25rem 1rem; }
+  .glass-card .w-14 { width:3rem; height:3rem; font-size:1.5rem; }
+
+  /* بخش تماس */
+  #contact .glass-card { padding:.9rem; }
+
+  /* footer */
+  footer .glass { text-align:center; }
+
+  /* CTA */
+  .cta-btns { flex-direction:column; width:100%; }
+  .cta-btns a { width:100%; justify-content:center; }
+
+  /* جلوگیری از لرزش در hover روی موبایل */
+  .glass-card:hover { transform:none; }
+
+  /* فاصله section‌ها */
+  section { padding-top:3rem; padding-bottom:3rem; }
+}
+
+/* ===== SELECTION ===== */
+::selection { background:#2dd4bf44;color:#fff; }
+
+/* جلوگیری از overflow روی همه دستگاه‌ها */
+section, footer, nav { max-width:100vw; overflow-x:hidden; }
+</style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-animated">
+  <div class="grid-lines"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="fixed top-0 right-0 left-0 z-50 glass px-4 md:px-8 py-3">
+  <div class="max-w-6xl mx-auto flex items-center justify-between"><div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl glass-light flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-bold text-sm leading-tight">بیمه دی</div>
+        <div class="text-xs text-teal-300 leading-tight">کد: ۶۲۲۹</div>
+      </div>
+    </div>
+
+    <!-- دسکتاپ -->
+    <div class="hidden md:flex items-center gap-5 text-sm">
+      <a href="#hero"     class="nav-link">خانه</a>
+      <a href="#services" class="nav-link">خدمات</a>
+      <a href="#about"    class="nav-link">درباره ما</a>
+      <a href="#contact"  class="nav-link">تماس</a>
+      <a href="tel:09306983461" class="btn-primary px-5 py-2 rounded-xl text-sm flex items-center gap-1.5">
+        <span>📞</span><span>تماس بگیرید</span>
+      </a>
+    </div>
+
+    <!-- همبرگر -->
+    <button class="md:hidden p-2 rounded-lg glass" id="menu-btn" aria-label="منو" aria-expanded="false">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- موبایل منو -->
+  <div id="mobile-menu" role="navigation" aria-label="منوی موبایل">
+    <div class="glass rounded-2xl mt-2 p-4 flex flex-col gap-1 text-sm">
+      <a href="#hero"     class="nav-link py-3 px-3 rounded-xl hover:bg-white/10 active:bg-white/20 transition-colors" onclick="closeMenu()">🏠 خانه</a>
+      <a href="#services" class="nav-link py-3 px-3 rounded-xl hover:bg-white/10 active:bg-white/20 transition-colors" onclick="closeMenu()">🛡️ خدمات</a>
+      <a href="#about"    class="nav-link py-3 px-3 rounded-xl hover:bg-white/10 active:bg-white/20 transition-colors" onclick="closeMenu()">👤 درباره ما</a>
+      <a href="#contact"  class="nav-link py-3 px-3 rounded-xl hover:bg-white/10 active:bg-white/20 transition-colors" onclick="closeMenu()">📞 تماس</a>
+      <div class="flex gap-2 pt-3 border-t border-white/10 mt-1">
+        <a href="tel:09306983461"class="btn-primary flex-1 py-3 rounded-xl text-sm text-center font-bold">📞 تماس</a>
+        <a href="https://wa.me/989306983461" target="_blank" rel="noopener"
+           class="btn-wa flex-1 py-3 rounded-xl font-bold text-center text-sm">💬 واتساپ</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center px-4 pt-24 pb-16 z-10">
+  <div class="max-w-4xl mx-auto text-center w-full">
+
+    <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm text-teal-200 mb-6 anim-fade-up">
+      <span class="w-2 h-2 bg-teal-400 rounded-full animate-pulse inline-block flex-shrink-0"></span>
+      نماینده رسمی بیمه دی
+    </div>
+
+    <h1 class="text-4xl md:text-6xl font-black leading-tight mb-5 anim-fade-up d1">
+      آرامش خاطر شما<br>
+      <span class="shimmer-text">مأموریت ماست</span>
+    </h1>
+
+    <p class="text-teal-100 text-base md:text-xl max-w-2xl mx-auto mb-10 leading-loose anim-fade-up d2">
+      با مشاوره تخصصی فاطمه قندالی، بهترین پوشش بیمه‌ای را برای خود، خانواده و کسب‌وکارتان انتخاب کنید.
+    </p>
+
+    <div class="hero-btns flex flex-col sm:flex-row gap-3 justify-center items-stretch anim-fade-up d3">
+      <div class="pulse-wrap w-full sm:w-auto">
+        <div class="pulse-ring"></div>
+        <a href="https://wa.me/989306983461" target="_blank" rel="noopener"
+           class="btn-wa w-full sm:w-auto px-7 py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2 shadow-xl">
+          <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.057 23.882l6.197-1.448A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.36-.214-3.678.859.875-3.593-.234-.369A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+          </svg>
+          مشاوره رایگان در واتساپ
+        </a>
+      </div>
+      <a href="#services"
+         class="w-full sm:w-auto glass px-7 py-4 rounded-2xl font-semibold text-base hover:bg-teal-900/40 active:bg-teal-900/60 transition-all text-center">
+        مشاهده خدمات ←
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-grid grid grid-cols-2 gap-4 mt-14 max-w-xs mx-auto anim-fade-up d4">
+      <div class="glass rounded-2xl p-4 text-center">
+        <div class="stat-num text-2xl font-black text-teal-200">۱۰+</div>
+        <div class="text-xs text-teal-100 mt-1">سال تجربه</div>
+      </div>
+      <div class="glass rounded-2xl p-4 text-center">
+        <div class="stat-num text-2xl font-black text-teal-200">۷</div>
+        <div class="text-xs text-teal-100 mt-1">نوع بیمه</div>
+      </div></div>
+  </div>
+
+  <!-- scroll arrow -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="py-20 px-4 relative z-10">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12 observe">
+      <div class="sec-div"></div>
+      <h2 class="text-3xl md:text-4xl font-black mb-3">خدمات بیمه‌ای ما</h2>
+      <p class="text-teal-100 text-sm md:text-base max-w-xl mx-auto">طیف گسترده‌ای از پوشش‌های بیمه‌ای با بهترین شرایط</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+      <div class="glass-card rounded-2xl p-6 text-center observe">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl glass-light flex items-center justify-center text-3xl">🏥</div>
+        <h3 class="font-bold text-lg mb-2">بیمه عمر</h3>
+        <p class="text-teal-100 text-sm leading-relaxed">پوشش جامع زندگی برای آینده‌ای مطمئن‌تر با پس‌انداز مادام‌العمر</p>
+        <div class="mt-4 pt-4 border-t border-teal-400/20">
+          <a href="tel:09306983461" class="text-teal-300 text-sm hover:text-white transition-colors">مشاوره رایگان ←</a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 text-center observe" style="transition-delay:.07s">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl glass-light flex items-center justify-center text-3xl">🚗</div>
+        <h3 class="font-bold text-lg mb-2">بیمه خودرو</h3>
+        <p class="text-teal-100 text-sm leading-relaxed">بیمه شخص ثالث و بدنه با پوشش کامل حوادث و سرقت</p>
+        <div class="mt-4 pt-4 border-t border-teal-400/20">
+          <a href="tel:09306983461" class="text-teal-300 text-sm hover:text-white transition-colors">مشاوره رایگان ←</a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 text-center observe" style="transition-delay:.14s">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl glass-light flex items-center justify-center text-3xl">🏠</div>
+        <h3 class="font-bold text-lg mb-2">بیمه آتش‌سوزی</h3>
+        <p class="text-teal-100 text-sm leading-relaxed">حفاظت از منزل و اموال در برابر آتش‌سوزی، زلزله و سیل</p>
+        <div class="mt-4 pt-4 border-t border-teal-400/20">
+          <a href="tel:09306983461" class="text-teal-300 text-sm hover:text-white transition-colors">مشاوره رایگان ←</a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 text-center observe" style="transition-delay:.21s">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl glass-light flex items-center justify-center text-3xl">💊</div>
+        <h3 class="font-bold text-lg mb-2">بیمه درمان</h3>
+        <p class="text-teal-100 text-sm leading-relaxed">پوشش هزینه‌های بیمارستانی و دارویی برای فرد و خانواده</p>
+        <div class="mt-4 pt-4 border-t border-teal-400/20">
+          <a href="tel:09306983461" class="text-teal-300 text-sm hover:text-white transition-colors">مشاوره رایگان ←</a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 text-center observe" style="transition-delay:.28s">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl glass-light flex items-center justify-center text-3xl">📦</div>
+        <h3 class="font-bold text-lg mb-2">بیمه باربری</h3>
+        <p class="text-teal-100 text-sm leading-relaxed">پوشش بار و کالا در حمل‌ونقل داخلی و بین‌المللی در برابر خسارت و سرقت</p>
+        <div class="mt-4 pt-4 border-t border-teal-400/20">
+          <a href="tel:09306983461" class="text-teal-300 text-sm hover:text-white transition-colors">مشاوره رایگان ←</a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 text-center observe" style="transition-delay:.35s">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl glass-light flex items-center justify-center text-3xl">🏗️</div>
+        <h3 class="font-bold text-lg mb-2">بیمه مهندسی</h3>
+        <p class="text-teal-100 text-sm leading-relaxed">پوشش پروژه‌های ساختمانی و تجهیزات صنعتی</p>
+        <div class="mt-4 pt-4 border-t border-teal-400/20">
+          <a href="tel:09306983461" class="text-teal-300 text-sm hover:text-white transition-colors">مشاوره رایگان ←</a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 text-center observe" style="transition-delay:.42s">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl glass-light flex items-center justify-center text-3xl">👷</div>
+        <h3 class="font-bold text-lg mb-2">بیمه حوادث</h3>
+        <p class="text-teal-100 text-sm leading-relaxed">پوشش حوادث شغلی و روزانه برای افراد و کارکنان</p>
+        <div class="mt-4 pt-4 border-t border-teal-400/20">
+          <a href="tel:09306983461" class="text-teal-300 text-sm hover:text-white transition-colors">مشاوره رایگان ←</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="py-14 px-4 relative z-10">
+  <div class="max-w-5xl mx-auto">
+    <div class="glass rounded-3xl p-8 md:p-12">
+      <div class="text-center mb-10 observe">
+        <div class="sec-div"></div>
+        <h2 class="text-2xl md:text-3xl font-black">چرا ما را انتخاب کنید؟</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+        <div class="observe">
+          <div class="text-5xl mb-4">🎯</div>
+          <h3 class="font-bold text-lg mb-2">مشاوره تخصصی</h3>
+          <p class="text-teal-100 text-sm leading-relaxed">بررسی دقیق نیازهای شما و ارائه بهترین پیشنهاد بیمه‌ای</p>
+        </div>
+        <div class="observe" style="transition-delay:.1s">
+          <div class="text-5xl mb-4">⚡</div>
+          <h3 class="font-bold text-lg mb-2">صدور سریع</h3>
+          <p class="text-teal-100 text-sm leading-relaxed">صدور بیمه‌نامه در کمترین زمان ممکن بدون پیچیدگی</p>
+        </div>
+        <div class="observe" style="transition-delay:.2s">
+          <div class="text-5xl mb-4">🤝</div>
+          <h3 class="font-bold text-lg mb-2">پشتیبانی مداوم</h3>
+          <p class="text-teal-100 text-sm leading-relaxed">همراهی در تمام مراحل از خرید تا دریافت خسارت</p>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT & CONTACT ===== -->
+<section id="about" class="py-20 px-4 relative z-10">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12 observe">
+      <div class="sec-div"></div>
+      <h2 class="text-3xl md:text-4xl font-black mb-3">درباره نماینده</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+      <div class="glass rounded-3xl p-8 text-center observe">
+        <div class="w-24 h-24 mx-auto mb-5 rounded-full glass-light flex items-center justify-center text-5xl shadow-xl">👩‍💼</div>
+        <h3 class="text-2xl font-black mb-1">فاطمه قندالی</h3>
+        <p class="text-teal-200 text-sm mb-4">نماینده رسمی بیمه دی</p>
+        <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm">
+          <span class="text-teal-200">کد نمایندگی:</span>
+          <span class="font-bold">۶۲۲۹</span>
+        </div><p class="text-teal-100 text-sm mt-5 leading-loose">
+          با بیش از یک دهه تجربه در صنعت بیمه، آماده‌ام تا بهترین راهکار بیمه‌ای را برای شما فراهم کنم.
+        </p>
+      </div>
+
+      <div id="contact" class="flex flex-col gap-3 observe" style="transition-delay:.1s">
+
+        <a href="tel:09306983461" class="glass-card rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl glass-light flex items-center justify-center text-2xl flex-shrink-0">📞</div>
+          <div>
+            <div class="text-xs text-teal-300 mb-0.5">شماره تماس</div>
+            <div class="font-bold text-xl" dir="ltr">09306983461</div>
+          </div>
+        </a>
+
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl glass-light flex items-center justify-center text-2xl flex-shrink-0">🕐</div>
+          <div>
+            <div class="text-xs text-teal-300 mb-1">ساعات کاری</div>
+            <div class="font-semibold text-sm">صبح: ۹:۰۰ تا ۱۲:۰۰</div><div class="font-semibold text-sm">بعداز‌ظهر: ۱۶:۰۰ تا ۲۰:۰۰</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl glass-light flex items-center justify-center text-2xl flex-shrink-0">📍</div>
+          <div>
+            <div class="text-xs text-teal-300 mb-1">آدرس</div>
+            <div class="font-semibold text-sm leading-relaxed">
+              گرمسار، میدان لاله،<br>خیابان شهید چتری،<br>نبش کوچه ابن‌سینا
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl glass-light flex items-center justify-center text-2xl flex-shrink-0">🏢</div>
+          <div>
+            <div class="text-xs text-teal-300 mb-0.5">شرکت بیمه</div>
+            <div class="font-bold text-xl">بیمه دی</div>
+          </div>
+        </div>
+
+        <!-- دکمه واتساپ در بخش تماس -->
+        <a href="https://wa.me/989306983461" target="_blank" rel="noopener"
+           class="btn-wa rounded-2xl p-4 flex items-center justify-center gap-3 font-bold text-base shadow-xl">
+          <svg class="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.057 23.882l6.197-1.448A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.36-.214-3.678.859.875-3.593-.234-.369A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+          </svg>
+          ارسال پیام در واتساپ
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="py-14 px-4 relative z-10">
+  <div class="max-w-3xl mx-auto">
+    <div class="glass rounded-3xl p-8 md:p-12 text-center observe"
+         style="background:linear-gradient(135deg,rgba(13,155,136,0.3),rgba(45,212,191,0.12));">
+      <h2 class="text-2xl md:text-3xl font-black mb-3">آماده دریافت مشاوره رایگان هستید؟</h2>
+      <p class="text-teal-100 mb-8 text-sm md:text-base">همین الان با ما در تماس باشید. مشاوره رایگان و بدون تعهد.</p>
+      <div class="cta-btns flex flex-col sm:flex-row gap-3 justify-center"><a href="https://wa.me/989306983461" target="_blank" rel="noopener"
+           class="btn-wa px-7 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-xl text-base">
+          <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.057 23.882l6.197-1.448A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.36-.214-3.678.859.875-3.593-.234-.369A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+          </svg>
+          مشاوره در واتساپ
+        </a>
+        <a href="tel:09306983461"
+           class="btn-primary px-7 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-xl text-base">
+          📞 تماس مستقیم
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="relative z-10 py-8 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="glass rounded-2xl p-5">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-teal-200">
+        <div class="text-center md:text-right">
+          <div class="font-bold text-white mb-0.5">بیمه دی — فاطمه قندالی</div>
+          <div class="text-xs">کد نمایندگی: ۶۲۲۹</div>
+        </div>
+        <div class="text-center text-xs opacity-60">کلیه حقوق محفوظ است &copy; ۱۴۰۵</div>
+        <div class="text-center md:text-left">
+          <a href="tel:09306983461" class="hover:text-white transition-colors font-semibold" dir="ltr">09306983461</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// Mobile menu toggle
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+menuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  const isOpen = mobileMenu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
+});
+
+// بستن منو با کلیک خارج
+document.addEventListener('click', e => {
+  if (!document.getElementById('navbar').contains(e.target)) closeMenu();
+});
+
+// بستن با Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMenu();
+});
+
+// Intersection Observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.observe').forEach(el => io.observe(el));
+
+// Particles — کمتر روی موبایل
+const isMobile = window.innerWidth < 640;
+const count = isMobile ? 14 : 28;
+const container = document.getElementById('particles');
+for (let i = 0; i < count; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 3 + 1;
+  p.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-duration:${Math.random()*14+10}s;animation-delay:${Math.random()*-22}s;`;
+  container.appendChild(p);
+}
+</script>
+</body>
+</html>
